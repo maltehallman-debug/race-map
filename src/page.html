@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Race map</title>
+<meta name="description" content="A bookmark that saves the route picture or a map video of your own race on Livelox.">
+<style>
+:root{--ink:#1d1d1b;--course:#a626a6;--paper:#fff;--forest:#dff0d2;--line:#c9a26a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 Optima,Candara,"Gill Sans",sans-serif}
+main{max-width:680px;margin:0 auto;padding:56px 24px 72px}
+h1{font-size:44px;line-height:1.1;margin:0 0 12px;font-weight:700}
+h2{font-size:24px;margin:48px 0 12px}
+p{margin:0 0 14px}
+.start{margin:36px 0 0;padding:32px 24px;background:var(--forest);border-radius:4px;text-align:center}
+.mark{display:inline-block;padding:14px 30px;border:4px solid var(--course);border-radius:999px;color:var(--course);background:#fff;font-weight:700;font-size:22px;text-decoration:none;cursor:grab}
+.start p{margin:18px 0 0}
+ol{list-style:none;margin:0;padding:0;counter-reset:c}
+li{counter-increment:c;position:relative;padding:4px 0 22px 64px;min-height:62px}
+li::before{content:counter(c);position:absolute;left:0;top:0;width:40px;height:40px;border:3px solid var(--course);border-radius:50%;color:var(--course);font-weight:700;display:grid;place-items:center}
+li:not(:last-child)::after{content:"";position:absolute;left:18.5px;top:44px;bottom:4px;width:3px;background:var(--course)}
+button{font:inherit;padding:8px 16px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+a{color:#7d1a7d}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--line);font-size:16px}
+</style></head><body><main>
+<h1>Your race on the map</h1>
+<p>A bookmark for Livelox. Open a race you have run and it saves the map with your route, or a video of the replay for your headcam film.</p>
+<div class="start"><a class="mark" id="mark" href="__CODE__">Race map</a>
+<p id="hint">Drag this to your Favourites Bar in Safari.<br>If the bar is hidden, press Shift + Command + B.</p></div>
+<h2>After each race</h2>
+<ol>
+<li>Open the race and your class on Livelox.</li>
+<li>Click <b>Race map</b> in the Favourites Bar and type your name. It is remembered.</li>
+<li>Press <b>Save picture</b> or <b>Record video</b>. The file ends up in Downloads.</li>
+</ol>
+<h2>Videos</h2>
+<p>Safari asks what to share. Choose the Safari window with the race, and leave it in front until the video is saved. At 1x the recording takes as long as the race did. Press Esc to stop early and save.</p>
+<p>The video gets the same shape as the window. For a tall map beside a headcam film, make the window narrow before you start.</p>
+<h2>If dragging does not work</h2>
+<p>Copy the code, make any bookmark, choose Edit Address on it and paste the code there.</p>
+<p><button id="copy">Copy the code</button></p>
+<h2>Races that are not on Livelox</h2>
+<p>Use the <a href="manual/">manual version</a> with a map file and a GPX file.</p>
+<footer>Maps belong to the organisers. Videos made here carry a credit to the organiser and Livelox. Nothing is sent anywhere, everything happens in your browser. Not made by or connected to Livelox.</footer>
+</main><script>
+mark.onclick=e=>{e.preventDefault();hint.textContent='Drag it to the Favourites Bar instead of clicking it here.'};
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(mark.href);copy.textContent='Copied'}catch{copy.textContent='Copying was blocked'}};
+</script></body></html>
